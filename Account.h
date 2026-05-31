@@ -2,20 +2,20 @@
 #include <string>
 
 class Account {
-private:
-    double balance;
+protected:
     std::string ownerName;
     std::string iban;
+    double balance;
 
 public:
-    Account(std::string name, std::string iban, double initialBalance);
-    virtual ~Account();
+    Account(std::string name, std::string ibanNum, double initialBalance);
+    virtual ~Account() = default;
+
+    std::string getOwnerName() const;
+    std::string getIban() const;
+    double getBalance() const;
 
     void deposit(double amount);
-    bool withdraw(double amount);
-    double getBalance() const;
-    std::string getOwner() const;
-    std::string getIban() const;
-
-    virtual void printInfo() const;
+    virtual bool withdraw(double amount) = 0;
+    virtual void display() const = 0;
 };

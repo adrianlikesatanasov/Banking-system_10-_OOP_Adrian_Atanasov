@@ -6,7 +6,8 @@ private:
     double interestRate;
 
 public:
-    SavingsAccount(std::string name, std::string iban, double initialBalance, double interestRate = 0.03);
-
-    void printInfo() const override;
+    SavingsAccount(std::string name, std::string ibanNum, double initialBalance, double rate);
+    bool withdraw(double amount) override;
+    void display() const override;
+    void applyInterest();
 };

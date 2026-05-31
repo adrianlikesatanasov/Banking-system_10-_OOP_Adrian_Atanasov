@@ -2,8 +2,11 @@
 #include "Account.h"
 
 class CheckingAccount : public Account {
-public:
-    CheckingAccount(std::string name, std::string iban, double initialBalance);
+private:
+    double overdraftLimit;
 
-    void printInfo() const override;
+public:
+    CheckingAccount(std::string name, std::string ibanNum, double initialBalance, double limit);
+    bool withdraw(double amount) override;
+    void display() const override;
 };
